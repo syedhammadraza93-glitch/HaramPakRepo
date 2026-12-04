@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MapPin, Menu, Phone, UserRound } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "@/components/layout/brand";
-import { SITE_CONFIG } from "@/lib/constants";
+import { CUSTOMER_PORTAL_URL, SITE_CONFIG } from "@/lib/constants";
 import { phoneUrl } from "@/lib/inquiries";
 
 const mainNav = SITE_CONFIG.navigation.filter(({ href }) =>
@@ -27,6 +27,7 @@ export function Header({ contact }: { contact: { phone: string; email: string } 
           <span className="utility-location"><MapPin aria-hidden="true" /> Lahore, Pakistan</span>
           <nav className="utility-links" aria-label="Company and booking links">
             <Link href="/about/" aria-current={active("/about") ? "page" : undefined}>About Us</Link>
+            <a href={CUSTOMER_PORTAL_URL} className="portal-link">Customer Portal</a>
             <Link href="/agent-portal/" className="portal-link" aria-current={active("/agent-portal") ? "page" : undefined}><UserRound aria-hidden="true" /> B2B Agent Portal</Link>
           </nav>
         </div>
@@ -46,6 +47,7 @@ export function Header({ contact }: { contact: { phone: string; email: string } 
                 <Link href={href} key={href} aria-current={active(href) ? "page" : undefined} onClick={() => setOpen(false)}>{name}</Link>
               ))}
               <Link href="/about/" aria-current={active("/about") ? "page" : undefined} onClick={() => setOpen(false)}>About Us</Link>
+              <a href={CUSTOMER_PORTAL_URL} onClick={() => setOpen(false)}>Customer Portal</a>
               <Link href="/agent-portal/" aria-current={active("/agent-portal") ? "page" : undefined} onClick={() => setOpen(false)}>B2B Agent Portal</Link>
               <Link href="/contact/#inquiry" className="pilgrim-button pilgrim-button-gold" onClick={() => setOpen(false)}>Plan Your Journey <ArrowUpRight aria-hidden="true" /></Link>
             </nav>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Brand } from "@/components/layout/brand";
-import { SITE_CONFIG } from "@/lib/constants";
+import { CUSTOMER_PORTAL_URL, SITE_CONFIG } from "@/lib/constants";
 import { phoneUrl } from "@/lib/inquiries";
 
 export function Footer({ contact, address }: { contact: { phone: string; email: string }; address: string }) {
@@ -25,6 +25,7 @@ export function Footer({ contact, address }: { contact: { phone: string; email: 
             <Link href="/gallery/">Gallery</Link>
             <Link href="/contact/">Contact Us</Link>
             <Link href="/contact/#offices">Our Offices</Link>
+            <a href={CUSTOMER_PORTAL_URL}>Customer Portal</a>
             <Link href="/agent-portal/">B2B Agent Portal</Link>
           </nav>
           <div className="footer-contact">

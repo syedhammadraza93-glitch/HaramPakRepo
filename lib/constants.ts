@@ -46,3 +46,5 @@ export const PRIVATE_REVIEW = process.env.NEXT_PUBLIC_PRIVATE_REVIEW === "1";
 
 const configuredPortalUrl = process.env.NEXT_PUBLIC_PILGRIM_PORTAL_URL?.trim();
 export const PORTAL_URL = configuredPortalUrl?.startsWith("https://") ? configuredPortalUrl : undefined;
+
+export const CUSTOMER_PORTAL_URL = "https://haram-pak-portal.vercel.app/customer";
